@@ -45,6 +45,13 @@ claude mcp add uptraf -e UPTRAF_API_KEY=ut_live_... -- npx -y uptraf-mcp
 }
 ```
 
+**Docker**
+
+```bash
+docker build -t uptraf-mcp https://github.com/uptraf/uptraf.git
+docker run -i --rm -e UPTRAF_API_KEY=ut_live_... uptraf-mcp
+```
+
 **Remote server (no install).** Use streamable HTTP at `https://uptraf.com/api/mcp` and send the `X-API-Key` header for account tools.
 
 Then ask: *"Is example.com visible on SimilarWeb? Quote 30,000 visits over 14 days, 70% US and 30% UK."*
