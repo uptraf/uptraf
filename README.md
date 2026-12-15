@@ -4,6 +4,7 @@
 [![npm: uptraf](https://img.shields.io/npm/v/uptraf?label=npm%20uptraf)](https://www.npmjs.com/package/uptraf)
 [![PyPI: uptraf](https://img.shields.io/pypi/v/uptraf?label=pypi%20uptraf)](https://pypi.org/project/uptraf/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![uptraf/uptraf MCP server](https://glama.ai/mcp/servers/uptraf/uptraf/badges/score.svg)](https://glama.ai/mcp/servers/uptraf/uptraf)
 
 Official open-source tools for [UpTraf](https://uptraf.com/?utm_source=github&utm_medium=readme&utm_campaign=oss), a self-serve platform for website traffic that SimilarWeb counts. Order visits by country, traffic source and engagement, and pay from $1 per 1,000 visits. A free test is included.
 
@@ -47,6 +48,10 @@ claude mcp add uptraf -e UPTRAF_API_KEY=ut_live_... -- npx -y uptraf-mcp
 **Remote server (no install).** Use streamable HTTP at `https://uptraf.com/api/mcp` and send the `X-API-Key` header for account tools.
 
 Then ask: *"Is example.com visible on SimilarWeb? Quote 30,000 visits over 14 days, 70% US and 30% UK."*
+
+## Try it on Glama
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/uptraf/uptraf). There you can browse its tools and check its quality score, and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
 
 ## SDK quick start
 
