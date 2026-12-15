@@ -1,5 +1,6 @@
 # Tag vX.Y.Z to publish: npm (uptraf, uptraf-mcp) and PyPI (uptraf) through trusted publishing,
 # then the MCP Registry entry com.uptraf/mcp. Bump versions in js/, mcp/, python/ and server.json first.
+# Versions already published are skipped, so a re-run only ships what is missing.
 name: Release
 
 on:
@@ -21,8 +22,13 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm run build
-      - run: npm publish -w js --provenance --access public
-      - run: npm publish -w mcp --provenance --access public
+      - name: Publish what is not on npm yet
+        run: |
+          for w in js mcp; do
+            spec=$(node -p "const p=require('./$w/package.json'); p.name+'@'+p.version")
+            if npm view "$spec" version >/dev/null 2>&1; then echo "$spec is already on npm, skipping"
+            else npm publish -w "$w" --provenance --access public; fi
+          done
 
   pypi:
     runs-on: ubuntu-latest
@@ -37,13 +43,24 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: python/dist
+          skip-existing: true
 
   mcp-registry:
     needs: npm
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check whether this version is already in the registry
+        id: check
+        run: |
+          v=$(jq -r .version server.json)
+          if curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=com.uptraf/mcp" | jq -e --arg v "$v" '.servers[] | select(.server.name=="com.uptraf/mcp" and .server.version==$v)' >/dev/null; then
+            echo "com.uptraf/mcp $v is already published, skipping"; echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Install mcp-publisher
+        if: steps.check.outputs.skip != 'true'
         run: curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
-      - run: ./mcp-publisher login dns --domain uptraf.com --private-key "${{ secrets.MCP_REGISTRY_DNS_KEY }}"
-      - run: ./mcp-publisher publish
+      - if: steps.check.outputs.skip != 'true'
+        run: ./mcp-publisher login dns --domain uptraf.com --private-key "${{ secrets.MCP_REGISTRY_DNS_KEY }}"
+      - if: steps.check.outputs.skip != 'true'
+        run: ./mcp-publisher publish
