@@ -1,4 +1,5 @@
 # Tag vX.Y.Z to publish: npm (uptraf, uptraf-mcp) and PyPI (uptraf) through trusted publishing,
+# the Docker image ghcr.io/uptraf/uptraf-mcp (tagged with the mcp/ version and latest),
 # then the MCP Registry entry com.uptraf/mcp. Bump versions in js/, mcp/, python/ and server.json first.
 # Versions already published are skipped, so a re-run only ships what is missing.
 name: Release
@@ -44,6 +45,40 @@ jobs:
         with:
           packages-dir: python/dist
           skip-existing: true
+
+  docker:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the MCP server version
+        id: version
+        run: echo "mcp=$(jq -r .version mcp/package.json)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v4
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/uptraf/uptraf-mcp:${{ steps.version.outputs.mcp }}
+            ghcr.io/uptraf/uptraf-mcp:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/uptraf/uptraf
+            org.opencontainers.image.description=UpTraf MCP server over stdio
+            org.opencontainers.image.licenses=MIT
+          annotations: |
+            index:org.opencontainers.image.source=https://github.com/uptraf/uptraf
+            index:org.opencontainers.image.description=UpTraf MCP server over stdio
+            index:org.opencontainers.image.licenses=MIT
 
   mcp-registry:
     needs: npm

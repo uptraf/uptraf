@@ -48,9 +48,10 @@ claude mcp add uptraf -e UPTRAF_API_KEY=ut_live_... -- npx -y uptraf-mcp
 **Docker**
 
 ```bash
-docker build -t uptraf-mcp https://github.com/uptraf/uptraf.git
-docker run -i --rm -e UPTRAF_API_KEY=ut_live_... uptraf-mcp
+docker run -i --rm -e UPTRAF_API_KEY=ut_live_... ghcr.io/uptraf/uptraf-mcp
 ```
+
+The image is built for linux/amd64 and linux/arm64. In an MCP client config use `"command": "docker"` with `"args": ["run", "-i", "--rm", "-e", "UPTRAF_API_KEY", "ghcr.io/uptraf/uptraf-mcp"]`.
 
 **Remote server (no install).** Use streamable HTTP at `https://uptraf.com/api/mcp` and send the `X-API-Key` header for account tools.
 
