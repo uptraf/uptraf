@@ -22,7 +22,7 @@ For Claude Desktop, Cursor or Windsurf, add the server to your config file:
 }
 ```
 
-The key is optional: without it the public tools still work. Get a key in the [dashboard](https://uptraf.com/dashboard?utm_source=npm&utm_medium=readme&utm_campaign=mcp).
+The key is optional: without it the public tools still work. Get a key in the [dashboard](https://uptraf.com/dashboard/api?utm_source=npm&utm_medium=readme&utm_campaign=mcp).
 
 You can also skip the install and use the hosted server over streamable HTTP at `https://uptraf.com/api/mcp`, with the `X-API-Key` header.
 

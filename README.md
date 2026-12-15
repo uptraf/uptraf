@@ -21,7 +21,7 @@ Official open-source tools for [UpTraf](https://uptraf.com/?utm_source=github&ut
 - **Run campaigns.** Create, tune, pause, resume and cancel campaigns, and export daily stats as CSV.
 - **Manage the wallet.** Check the balance and top up with crypto. Cancelling a campaign returns its unspent money to the wallet.
 
-Audits, pricing and quotes work without an account. Account tools need an API key (`ut_live_...`) from the [dashboard](https://uptraf.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=oss).
+Audits, pricing and quotes work without an account. Account tools need an API key (`ut_live_...`) from the [dashboard](https://uptraf.com/dashboard/api?utm_source=github&utm_medium=readme&utm_campaign=oss).
 
 ## MCP quick start
 
