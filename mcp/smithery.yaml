@@ -1,0 +1,10 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      uptrafApiKey:
+        type: string
+        description: UpTraf API key (ut_live_...). Optional, public tools work without it.
+  commandFunction: |-
+    (config) => ({ command: 'npx', args: ['-y', 'uptraf-mcp'], env: config.uptrafApiKey ? { UPTRAF_API_KEY: config.uptrafApiKey } : {} })

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.uptraf/mcp",
+  "title": "UpTraf",
+  "description": "Audit a site's SimilarWeb visibility, quote and run website traffic campaigns on UpTraf.",
+  "websiteUrl": "https://uptraf.com",
+  "repository": { "url": "https://github.com/uptraf/uptraf", "source": "github", "subfolder": "mcp" },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "uptraf-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "UPTRAF_API_KEY", "description": "UpTraf API key (ut_live_...). Optional: public tools work without it.", "isRequired": false, "isSecret": true }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://uptraf.com/api/mcp",
+      "headers": [
+        { "name": "X-API-Key", "description": "UpTraf API key (ut_live_...). Optional for public tools.", "isRequired": false, "isSecret": true }
+      ]
+    }
+  ]
+}

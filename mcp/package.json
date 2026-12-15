@@ -1,0 +1,24 @@
+{
+  "name": "uptraf-mcp",
+  "version": "0.1.0",
+  "mcpName": "com.uptraf/mcp",
+  "description": "MCP server for UpTraf: let Claude, Cursor and other AI assistants audit a site's SimilarWeb visibility, quote and run website traffic campaigns.",
+  "type": "module",
+  "bin": { "uptraf-mcp": "dist/index.js" },
+  "main": "dist/index.js",
+  "files": ["dist", "README.md"],
+  "scripts": { "build": "tsc -p . && chmod +x dist/index.js", "prepublishOnly": "npm run build" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "uptraf": "^0.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": { "@types/node": "^24", "typescript": "^5" },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "claude", "cursor", "uptraf", "similarweb", "website traffic", "seo", "marketing"],
+  "homepage": "https://uptraf.com/?utm_source=npm&utm_medium=package&utm_campaign=mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/uptraf/uptraf.git", "directory": "mcp" },
+  "bugs": { "url": "https://github.com/uptraf/uptraf/issues" },
+  "license": "MIT",
+  "author": "UpTraf <support@uptraf.com> (https://uptraf.com)"
+}
